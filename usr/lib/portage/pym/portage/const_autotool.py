@@ -7,17 +7,19 @@ __all__ = ["EPREFIX", "SYSCONFDIR", "PORTAGE_BASE",
 		"portageuser", "portagegroup", "rootuser", "rootuid", "rootgid",
 		"PORTAGE_BASH", "PORTAGE_MV"]
 
+import getpass
+import grp
 import os
 
 EPREFIX      = os.path.realpath(os.path.abspath(__file__) + '../' * 7)
 SYSCONFDIR   = os.path.join(EPREFIX, 'etc')
 PORTAGE_BASE = os.path.join(EPREFIX, 'usr/lib/portage')
 
-portagegroup = "eng"
-portageuser  = "vapier"
-rootuser     = "vapier"
-rootuid      = 145691
-rootgid      = 5000
+portagegroup = grp.getgrgid(os.getgid()).gr_name
+portageuser  = getpass.getuser()
+rootuser     = portageuser
+rootuid      = os.getuid()
+rootgid      = os.getgid()
 
 PORTAGE_BASH = "/bin/bash"
 PORTAGE_MV   = "/bin/mv"
