@@ -19,4 +19,5 @@ base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 portage_path = os.path.join(base_path, 'lib', 'portage')
 sys.path.insert(0, os.path.join(portage_path, 'pym'))
 os.environ['PYTHONPATH'] = ':'.join(sys.path)
+os.environ['EPREFIX'] = '/'
 os.execv(os.path.join(portage_path, 'bin', os.path.basename(__file__)), sys.argv)
