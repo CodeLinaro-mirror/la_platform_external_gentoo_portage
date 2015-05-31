@@ -7,11 +7,11 @@ __all__ = ["EPREFIX", "SYSCONFDIR", "PORTAGE_BASE",
 		"portageuser", "portagegroup", "rootuser", "rootuid", "rootgid",
 		"PORTAGE_BASH", "PORTAGE_MV"]
 
-from os import path
+import os
 
-EPREFIX      = "/usr/local/google/home/vapier/src/android/mdk/build/portage/tmp/prefix-portage-2.2.14/destdir"
-SYSCONFDIR   = "/usr/local/google/home/vapier/src/android/mdk/build/portage/tmp/prefix-portage-2.2.14/destdir/usr/etc"
-PORTAGE_BASE = "/usr/local/google/home/vapier/src/android/mdk/build/portage/tmp/prefix-portage-2.2.14/destdir/usr/lib/portage"
+EPREFIX      = os.path.realpath(os.path.abspath(__file__) + '../' * 7)
+SYSCONFDIR   = os.path.join(EPREFIX, 'etc')
+PORTAGE_BASE = os.path.join(EPREFIX, 'usr/lib/portage')
 
 portagegroup = "eng"
 portageuser  = "vapier"

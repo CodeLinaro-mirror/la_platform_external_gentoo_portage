@@ -9,7 +9,11 @@
 #        is set in make.globals. We don't source make.globals
 #        here because emake is only called from an ebuild.
 
-source "${PORTAGE_BIN_PATH:-/usr/local/google/home/vapier/src/android/mdk/build/portage/tmp/prefix-portage-2.2.14/destdir/usr/lib/portage/bin}"/isolated-functions.sh
+if [[ -z ${PORTAGE_BIN_PATH} ]]; then
+	PORTAGE_BIN_PATH=$(dirname "$(dirname "$(readlink -f "$0")")")
+fi
+
+source "${PORTAGE_BIN_PATH}/isolated-functions.sh"
 
 if [[ $PORTAGE_QUIET != 1 ]] ; then
 	(
