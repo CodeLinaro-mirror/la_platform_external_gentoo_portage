@@ -91,6 +91,7 @@ BOARD_USE="bruteus"
 CHOST="x86_64-cros-linux-gnu"
 MAKEOPTS="-j%(ncpus)i"
 PKG_CONFIG="${SYSROOT}/build/bin/pkg-config"
+PKGDIR="${SYSROOT}/packages"
 PORTDIR_OVERLAY="${SOURCE_ROOT}/src/third_party/eclass-overlay
 ${SOURCE_ROOT}/src/third_party/portage-stable
 ${SOURCE_ROOT}/src/third_party/chromiumos-overlay
