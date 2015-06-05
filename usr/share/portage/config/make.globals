@@ -120,13 +120,13 @@ CONFIG_PROTECT_MASK="/etc/env.d"
 USE_ORDER="env:pkg:conf:defaults:pkginternal:repo:env.d"
 
 # Default portage user/group
-PORTAGE_USER='vapier'
-PORTAGE_GROUP='eng'
-PORTAGE_ROOT_USER='vapier'
+#PORTAGE_USER=
+#PORTAGE_GROUP=
+#PORTAGE_ROOT_USER=
 
 # Default ownership of installed files.
-PORTAGE_INST_UID="145691"
-PORTAGE_INST_GID="5000"
+#PORTAGE_INST_UID=
+#PORTAGE_INST_GID=
 
 # Default PATH for ebuild env
 DEFAULT_PATH="${EPREFIX}/usr/sbin:${EPREFIX}/usr/bin:${EPREFIX}/sbin:${EPREFIX}/bin"
@@ -144,9 +144,9 @@ PORTAGE_WORKDIR_MODE="0700"
 PORTAGE_ELOG_CLASSES="log warn error"
 PORTAGE_ELOG_SYSTEM="save_summary:log,warn,error,qa echo"
 
-PORTAGE_ELOG_MAILURI="vapier"
+PORTAGE_ELOG_MAILURI="localhost"
 PORTAGE_ELOG_MAILSUBJECT="[portage] ebuild log for \${PACKAGE} on \${HOST}"
-PORTAGE_ELOG_MAILFROM="vapier@localhost"
+PORTAGE_ELOG_MAILFROM="nobody@localhost"
 
 # Signing command used by repoman
 PORTAGE_GPG_SIGNING_COMMAND="gpg --sign --digest-algo SHA256 --clearsign --yes --default-key \"\${PORTAGE_GPG_KEY}\" --homedir \"\${PORTAGE_GPG_DIR}\" \"\${FILE}\""

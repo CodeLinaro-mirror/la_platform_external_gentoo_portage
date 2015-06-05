@@ -8,6 +8,8 @@
 from __future__ import print_function
 
 import argparse
+import getpass
+import grp
 import logging
 import multiprocessing
 import os
@@ -67,6 +69,10 @@ dev-vcs/git-2
       'gprefix': os.path.join(source_root, 'src', 'third_party',
                               'portage-prefix'),
       'ncpus': multiprocessing.cpu_count(),
+      'username': getpass.getuser(),
+      'groupname': grp.getgrgid(os.getgid()).gr_name,
+      'uid': os.getuid(),
+      'gid': os.getgid(),
   }
 
   # Create /etc/portage/make.conf.
@@ -111,6 +117,13 @@ STRIP="${TC_GCC_BASE}/x86_64-linux-strip"
 
 CBUILD="x86_64-pc-linux-gnu"
 CHOST="x86_64-android-linux-gnu"
+
+# TODO: These should be pushed back into portage itself.
+PORTAGE_USER='%(username)s'
+PORTAGE_GROUP='%(groupname)s'
+PORTAGE_ROOT_USER='%(username)s'
+PORTAGE_INST_UID='%(uid)s'
+PORTAGE_INST_GID='%(gid)s'
 """ % settings)
 
   # Now a few bin wrappers.
