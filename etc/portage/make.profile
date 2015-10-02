@@ -1,1 +1,1 @@
-../../../chromiumos-overlay/profiles/default/linux/amd64/10.0/sdk
+../../../overlays/gentoo/profiles/default/linux/amd64/13.0/developer
