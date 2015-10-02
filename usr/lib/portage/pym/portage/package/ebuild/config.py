@@ -383,6 +383,10 @@ class config(object):
 			env_d = getconfig(os.path.join(eroot, "etc", "profile.env"),
 				tolerant=tolerant, expand=False) or {}
 			expand_map = env_d.copy()
+
+			# Hack in some env vars.
+			# https://bugs.gentoo.org/492854
+			expand_map.update(dict((k, v) for k, v in os.environ.items() if k.startswith('ANDROID_')))
 			self._expand_map = expand_map
 
 			# Allow make.globals to set default paths relative to ${EPREFIX}.
