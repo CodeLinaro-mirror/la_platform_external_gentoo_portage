@@ -510,13 +510,14 @@ econf() {
 			touch -r "${ECONF_SOURCE}/configure._portage_tmp_.${pid}" "${ECONF_SOURCE}/configure" || die
 			rm -f "${ECONF_SOURCE}/configure._portage_tmp_.${pid}"
 		fi
-		if [ -e "${EPREFIX}"/usr/share/gnuconfig/ ]; then
+		if true; then
+			local srcdir="${PORTAGE_BIN_PATH}"
 			find "${WORKDIR}" -type f '(' \
 			-name config.guess -o -name config.sub ')' -print0 | \
 			while read -r -d $'\0' x ; do
-				__vecho " * econf: updating ${x/${WORKDIR}\/} with ${EPREFIX}/usr/share/gnuconfig/${x##*/}"
+				__vecho " * econf: updating ${x/${WORKDIR}\/} with ${srcdir}/${x##*/}"
 				# Make sure we do this atomically incase we're run in parallel. #487478
-				cp -f "${EPREFIX}"/usr/share/gnuconfig/"${x##*/}" "${x}.${pid}"
+				cp -f "${srcdir}/${x##*/}" "${x}.${pid}"
 				mv -f "${x}.${pid}" "${x}"
 			done
 		fi
